@@ -1,9 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    output: 'export',
-    images: {
-        unoptimized: true,
-    },
+    // For static export - uncomment below
+    // output: 'export',
+    // images: { unoptimized: true },
+    // For server-side rendering - use this for dynamic features
+    reactStrictMode: true,
 };
 
-module.exports = nextConfig;
+module.exports = nextConfig
