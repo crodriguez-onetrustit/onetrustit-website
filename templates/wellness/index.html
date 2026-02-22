@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenity Spa & Wellness Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #059669;
+            --primary-light: #10b981;
+            --secondary: #064e3b;
+            --accent: #d4af37;
+            --bg: #f0fdf4;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); padding: 20px 0; z-index: 1000; backdrop-filter: blur(10px); border-bottom: 1px solid #d1fae5; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--primary); }
+        .logo i { font-size: 28px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--secondary); }
+        
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(6,78,59,0.7), rgba(5,150,105,0.7)), url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1920') center/cover; color: white; padding-top: 80px; }
+        .hero-content { max-width: 700px; padding: 40px; }
+        .hero h1 { font-size: 56px; margin-bottom: 24px; line-height: 1.1; }
+        .hero p { font-size: 20px; opacity: 0.95; margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 30px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: white; color: var(--primary); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: white; color: var(--primary); }
+        
+        .section { padding: 100px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; color: var(--secondary); margin-bottom: 16px; }
+        .section-header p { color: var(--text-light); font-size: 18px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card { background: white; padding: 40px 32px; border-radius: 20px; text-align: center; transition: all 0.3s; border: 1px solid #d1fae5; }
+        .service-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(5,150,105,0.15); }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+        .service-icon i { font-size: 36px; color: white; }
+        .service-card h3 { font-size: 24px; margin-bottom: 16px; color: var(--secondary); }
+        .service-card p { color: var(--text-light); margin-bottom: 20px; }
+        .service-price { font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 20px; }
+        .service-price span { font-size: 14px; font-weight: 400; color: var(--text-light); }
+        
+        .about-section { background: white; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { border-radius: 20px; overflow: hidden; position: relative; }
+        .about-image img { width: 100%; height: 500px; object-fit: cover; }
+        .about-content h2 { font-size: 42px; margin-bottom: 24px; color: var(--secondary); }
+        .about-content p { color: var(--text-light); margin-bottom: 20px; font-size: 17px; }
+        .benefits-list { list-style: none; margin-top: 24px; }
+        .benefits-list li { padding: 12px 0; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+        .benefits-list li i { color: var(--primary); }
+        
+        .pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .pricing-card { background: white; border-radius: 20px; padding: 40px; border: 2px solid #d1fae5; transition: all 0.3s; position: relative; }
+        .pricing-card:hover { border-color: var(--primary); }
+        .pricing-card.featured { border-color: var(--primary); transform: scale(1.05); box-shadow: 0 20px 40px rgba(5,150,105,0.15); }
+        .pricing-card.featured::before { content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); color: white; padding: 6px 20px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .pricing-card h3 { font-size: 28px; margin-bottom: 8px; color: var(--secondary); }
+        .pricing-card .subtitle { color: var(--text-light); margin-bottom: 24px; }
+        .pricing-amount { font-size: 56px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .pricing-amount span { font-size: 18px; font-weight: 400; color: var(--text-light); }
+        .pricing-features { list-style: none; margin: 32px 0; }
+        .pricing-features li { padding: 12px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #f0fdf4; }
+        .pricing-features li i { color: var(--primary); }
+        
+        .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .team-card { background: white; border-radius: 16px; overflow: hidden; text-align: center; transition: all 0.3s; }
+        .team-card:hover { transform: translateY(-8px); box-shadow: 0 12px 24px rgba(5,150,105,0.1); }
+        .team-image { height: 200px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%); display: flex; align-items: center; justify-content: center; }
+        .team-image i { font-size: 60px; color: rgba(255,255,255,0.3); }
+        .team-info { padding: 24px; }
+        .team-info h4 { font-size: 20px; margin-bottom: 4px; color: var(--secondary); }
+        .team-info .title { color: var(--primary); font-weight: 500; font-size: 14px; margin-bottom: 12px; }
+        
+        .testimonials { background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); color: white; }
+        .testimonials h2 { color: white; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .testimonial-card { background: rgba(255,255,255,0.1); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); }
+        .stars { color: var(--accent); margin-bottom: 16px; }
+        .testimonial-text { font-style: italic; margin-bottom: 24px; opacity: 0.95; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar { width: 48px; height: 48px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--secondary); }
+        
+        .booking { background: white; }
+        .booking-form { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .booking-info h2 { font-size: 42px; margin-bottom: 24px; color: var(--secondary); }
+        .booking-info p { color: var(--text-light); margin-bottom: 32px; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--secondary); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 16px 20px; border: 2px solid #d1fae5; border-radius: 12px; font-size: 16px; transition: border-color 0.2s; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-brand i { color: var(--primary-light); }
+        .footer p { opacity: 0.7; margin-bottom: 20px; }
+        .footer h4 { margin-bottom: 20px; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; opacity: 0.5; font-size: 14px; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+            .services-grid, .pricing-cards, .about-grid, .team-grid, .testimonials-grid, .booking-form, .footer-grid { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: none; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-spa"></i> Serenity Spa</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#pricing">Membership</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#booking">Book Now</a></li>
+            </ul>
+            <a href="#booking" class="nav-cta">Schedule Visit</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Journey to Wellness Begins Here</h1>
+            <p>Escape the stresses of daily life and discover inner peace at Serenity Spa & Wellness Center.</p>
+            <div class="hero-btns">
+                <a href="#booking" class="btn btn-primary"><i class="fas fa-calendar"></i> Book Appointment</a>
+                <a href="#services" class="btn btn-outline"><i class="fas fa-spa"></i> Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Rejuvenate your mind, body, and spirit</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hands"></i></div>
+                    <h3>Swedish Massage</h3>
+                    <p>Relaxing massage techniques to reduce stress and improve circulation.</p>
+                    <div class="service-price">$120 <span>/ 60 min</span></div>
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-fire"></i></div>
+                    <h3>Deep Tissue Massage</h3>
+                    <p>Targeted pressure to release chronic muscle tension and knots.</p>
+                    <div class="service-price">$140 <span>/ 60 min</span></div>
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-water"></i></div>
+                    <h3>Hot Stone Therapy</h3>
+                    <p>Heated stones melt away tension and promote deep relaxation.</p>
+                    <div class="service-price">$160 <span>/ 75 min</span></div>
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Aromatherapy</h3>
+                    <p>Essential oils combined with gentle massage for holistic healing.</p>
+                    <div class="service-price">$130 <span>/ 60 min</span></div>
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-feather"></i></div>
+                    <h3>Reiki Healing</h3>
+                    <p>Energy balancing session to restore harmony and well-being.</p>
+                    <div class="service-price">$100 <span>/ 45 min</span></div>
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-gem"></i></div>
+                    <h3>Facial Treatment</h3>
+                    <p>Customized facial to cleanse, nourish, and revitalize your skin.</p>
+                    <div class="service-price">$150 <span>/ 60 min</span></div>
+                    <a href="#booking" class="btn btn-primary">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800" alt="Wellness center interior">
+                </div>
+                <div class="about-content">
+                    <h2>A Sanctuary for Healing and Renewal</h2>
+                    <p>Founded in 2010, Serenity Spa was created as a haven where guests could escape the demands of modern life and reconnect with their natural state of wellness.</p>
+                    <p>Our holistic approach combines ancient healing traditions with modern techniques to provide transformative experiences for our guests.</p>
+                    <ul class="benefits-list">
+                        <li><i class="fas fa-check-circle"></i> Certified massage therapists</li>
+                        <li><i class="fas fa-check-circle"></i> Organic, all-natural products</li>
+                        <li><i class="fas fa-check-circle"></i> Private treatment rooms</li>
+                        <li><i class="fas fa-check-circle"></i> Tranquil relaxation lounge</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Membership Plans</h2>
+                <p>Invest in your wellness journey</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Wellness</h3>
+                    <p class="subtitle">Perfect for self-care</p>
+                    <div class="pricing-amount">$99 <span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 1 massage per month</li>
+                        <li><i class="fas fa-check"></i> 10% retail discount</li>
+                        <li><i class="fas fa-check"></i> Priority booking</li>
+                        <li><i class="fas fa-check"></i> Guest passes (2/year)</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary" style="width: 100%; justify-content: center;">Get Started</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Serenity</h3>
+                    <p class="subtitle">Most popular choice</p>
+                    <div class="pricing-amount">$179 <span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 2 massages per month</li>
+                        <li><i class="fas fa-check"></i> 15% retail discount</li>
+                        <li><i class="fas fa-check"></i> Priority booking</li>
+                        <li><i class="fas fa-check"></i> Guest passes (4/year)</li>
+                        <li><i class="fas fa-check"></i> Free upgrades</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary" style="width: 100%; justify-content: center;">Get Started</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Premium</h3>
+                    <p class="subtitle">Ultimate wellness</p>
+                    <div class="pricing-amount">$299 <span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> Unlimited massages</li>
+                        <li><i class="fas fa-check"></i> 20% retail discount</li>
+                        <li><i class="fas fa-check"></i> VIP booking access</li>
+                        <li><i class="fas fa-check"></i> Guest passes (unlimited)</li>
+                        <li><i class="fas fa-check"></i> Monthly complimentary treatment</li>
+                    </ul>
+                    <a href="#booking" class="btn btn-primary" style="width: 100%; justify-content: center;">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="team">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Therapists</h2>
+                <p>Experienced professionals dedicated to your wellness</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image"><i class="fas fa-user"></i></div>
+                    <div class="team-info">
+                        <h4>Lisa Chen</h4>
+                        <p class="title">Massage Therapist</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image"><i class="fas fa-user"></i></div>
+                    <div class="team-info">
+                        <h4>Marcus Williams</h4>
+                        <p class="title">Deep Tissue Specialist</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image"><i class="fas fa-user"></i></div>
+                    <div class="team-info">
+                        <h4>Alessandra Romano</h4>
+                        <p class="title">Reiki Master</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image"><i class="fas fa-user"></i></div>
+                    <div class="team-info">
+                        <h4>Jennifer Park</h4>
+                        <p class="title">Esthetician</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Guests Say</h2>
+                <p style="opacity: 0.8;">Reviews from our wellness community</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Serenity is my happy place. The therapists are incredibly skilled, and the atmosphere is so peaceful. I've never felt more relaxed."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">AM</div>
+                        <div><strong>Amanda M.</strong></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"The membership plan is such a great value. I come here every month and it's become essential to my self-care routine."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JT</div>
+                        <div><strong>James T.</strong></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Best spa experience I've ever had. The hot stone massage was incredible, and the staff made me feel so welcome."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RK</div>
+                        <div><strong>Rachel K.</strong></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section booking" id="booking">
+        <div class="container">
+            <div class="booking-form">
+                <div class="booking-info">
+                    <h2>Book Your Visit</h2>
+                    <p>Ready to begin your wellness journey? Schedule your appointment today and experience the Serenity difference.</p>
+                    <div style="background: var(--bg); padding: 24px; border-radius: 16px; margin-top: 24px;">
+                        <h4 style="margin-bottom: 16px;"><i class="fas fa-phone" style="color: var(--primary);"></i> Questions?</h4>
+                        <p style="font-size: 24px; font-weight: 700; color: var(--primary);">(555) 987-6543</p>
+                    </div>
+                </div>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-input" placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Preferred Service</label>
+                            <select class="form-select">
+                                <option>Select a service...</option>
+                                <option>Swedish Massage</option>
+                                <option>Deep Tissue Massage</option>
+                                <option>Hot Stone Therapy</option>
+                                <option>Aromatherapy</option>
+                                <option>Reiki Healing</option>
+                                <option>Facial Treatment</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Special Requests</label>
+                        <textarea class="form-textarea" rows="4" placeholder="Any preferences or health concerns?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-calendar-check"></i> Request Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fas fa-spa"></i> Serenity Spa</div>
+                    <p>Your sanctuary for healing and renewal. Experience the transformative power of wellness.</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Massage Therapy</a></li>
+                        <li><a href="#">Reiki Healing</a></li>
+                        <li><a href="#">Facial Treatments</a></li>
+                        <li><a href="#">Membership Plans</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Hours</h4>
+                    <ul class="footer-links">
+                        <li>Mon - Fri: 9AM - 8PM</li>
+                        <li>Saturday: 10AM - 6PM</li>
+                        <li>Sunday: 11AM - 5PM</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>789 Wellness Blvd, Suite 100</li>
+                        <li>Los Angeles, CA 90210</li>
+                        <li>(555) 987-6543</li>
+                        <li>hello@serenityspa.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Serenity Spa & Wellness Center. All rights reserved.</p>
+                <p>One Trust IT Web Design</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

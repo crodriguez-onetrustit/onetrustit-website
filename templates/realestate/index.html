@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Properties - Luxury Real Estate</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0369a1;
+            --primary-dark: #0c4a6e;
+            --secondary: #0f172a;
+            --accent: #c9a227;
+            --bg: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: white; padding: 20px 0; z-index: 1000; border-bottom: 1px solid #e2e8f0; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--primary); }
+        .logo i { font-size: 28px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--primary-dark); }
+        
+        .hero { min-height: 80vh; display: flex; align-items: center; background: linear-gradient(rgba(15, 23, 42, 0.6), rgba(15, 23, 42, 0.6)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920') center/cover; color: white; padding-top: 80px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .hero-content { max-width: 700px; }
+        .hero h1 { font-size: 56px; margin-bottom: 24px; line-height: 1.1; }
+        .hero p { font-size: 20px; opacity: 0.9; margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: white; color: var(--primary); }
+        
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; color: var(--secondary); margin-bottom: 16px; }
+        .section-header p { color: var(--text-light); font-size: 18px; }
+        
+        .search-bar { background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-top: -60px; position: relative; z-index: 10; }
+        .search-form { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 16px; align-items: end; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--secondary); }
+        .form-input, .form-select { width: 100%; padding: 14px 18px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 15px; }
+        .form-input:focus, .form-select:focus { outline: none; border-color: var(--primary); }
+        
+        .listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .listing-card { background: white; border-radius: 16px; overflow: hidden; transition: all 0.3s; border: 1px solid #e2e8f0; }
+        .listing-card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.1); transform: translateY(-4px); }
+        .listing-image { height: 240px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); position: relative; display: flex; align-items: center; justify-content: center; }
+        .listing-image i { font-size: 60px; color: rgba(255,255,255,0.3); }
+        .listing-badge { position: absolute; top: 16px; left: 16px; background: var(--accent); color: var(--secondary); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+        .listing-favorite { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+        .listing-favorite:hover { background: white; transform: scale(1.1); }
+        .listing-content { padding: 24px; }
+        .listing-price { font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .listing-address { font-size: 18px; font-weight: 600; margin-bottom: 8px; color: var(--secondary); }
+        .listing-location { color: var(--text-light); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .listing-features { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid #e2e8f0; }
+        .listing-feature { display: flex; align-items: center; gap: 8px; color: var(--text-light); font-size: 14px; }
+        .listing-feature i { color: var(--primary); }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .service-card { background: white; padding: 32px; border-radius: 16px; text-align: center; border: 1px solid #e2e8f0; transition: all 0.3s; }
+        .service-card:hover { border-color: var(--primary); box-shadow: 0 12px 24px rgba(3, 105, 161, 0.1); }
+        .service-icon { width: 72px; height: 72px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+        .service-icon i { font-size: 28px; color: white; }
+        .service-card h3 { font-size: 20px; margin-bottom: 12px; color: var(--secondary); }
+        .service-card p { color: var(--text-light); font-size: 14px; }
+        
+        .about-section { background: white; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .about-img { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 12px; height: 200px; display: flex; align-items: center; justify-content: center; }
+        .about-img i { font-size: 50px; color: rgba(255,255,255,0.3); }
+        .about-content h2 { font-size: 42px; margin-bottom: 24px; color: var(--secondary); }
+        .about-content p { color: var(--text-light); margin-bottom: 20px; }
+        .stats-row { display: flex; gap: 40px; margin-top: 32px; }
+        .stat-item { text-align: center; }
+        .stat-item h4 { font-size: 36px; font-weight: 700; color: var(--primary); }
+        .stat-item p { font-size: 14px; color: var(--text-light); }
+        
+        .agents-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .agent-card { background: white; border-radius: 16px; overflow-hidden: border: 1px solid #e2e8f0; text-align: center; transition: all 0.3s; }
+        .agent-card:hover { box-shadow: 0 12px 24px rgba(0,0,0,0.1); }
+        .agent-image { height: 220px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; align-items: center; justify-content: center; }
+        .agent-image i { font-size: 80px; color: rgba(255,255,255,0.3); }
+        .agent-info { padding: 24px; }
+        .agent-info h3 { font-size: 20px; margin-bottom: 4px; }
+        .agent-info .title { color: var(--primary); font-weight: 500; margin-bottom: 12px; }
+        .agent-contact { display: flex; justify-content: center; gap: 12px; }
+        .agent-contact a { width: 36px; height: 36px; border: 1px solid #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-light); transition: all 0.2s; }
+        .agent-contact a:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        
+        .testimonials { background: var(--secondary); color: white; }
+        .testimonials h2 { color: white; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+        .testimonial-card { background: rgba(255,255,255,0.1); padding: 32px; border-radius: 16px; }
+        .testimonial-text { font-style: italic; margin-bottom: 24px; opacity: 0.9; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 16px; }
+        .testimonial-avatar { width: 56px; height: 56px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--secondary); }
+        .testimonial-author strong { display: block; }
+        .testimonial-author span { font-size: 14px; opacity: 0.7; }
+        
+        .cta { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center; padding: 80px 0; }
+        .cta h2 { font-size: 42px; margin-bottom: 16px; color: white; }
+        .cta p { opacity: 0.9; margin-bottom: 32px; font-size: 18px; }
+        
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-brand i { color: var(--accent); }
+        .footer p { opacity: 0.7; margin-bottom: 20px; }
+        .footer h4 { margin-bottom: 20px; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 14px; opacity: 0.5; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+            .search-form { grid-template-columns: 1fr; }
+            .listings-grid, .services-grid, .about-grid, .agents-grid, .testimonials-grid, .footer-grid { grid-template-columns: 1fr; }
+            .about-images { grid-template-columns: 1fr; }
+            .stats-row { flex-wrap: wrap; justify-content: center; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-home"></i> Prestige Properties</a>
+            <ul class="nav-links">
+                <li><a href="#listings">Properties</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#agents">Agents</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta"><i class="fas fa-phone"></i> Call Us</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Find Your Dream Home</h1>
+                <p>Discover exceptional properties with Prestige Properties. Your trusted partner in luxury real estate since 1995.</p>
+                <div class="hero-btns">
+                    <a href="#listings" class="btn btn-primary"><i class="fas fa-search"></i> Browse Properties</a>
+                    <a href="#contact" class="btn btn-outline"><i class="fas fa-phone"></i> Schedule Viewing</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="search-bar">
+            <div class="search-form">
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" class="form-input" placeholder="City, neighborhood, or ZIP">
+                </div>
+                <div class="form-group">
+                    <label>Property Type</label>
+                    <select class="form-select">
+                        <option>All Types</option>
+                        <option>Single Family</option>
+                        <option>Condo</option>
+                        <option>Townhouse</option>
+                        <option>Multi-Family</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Bedrooms</label>
+                    <select class="form-select">
+                        <option>Any</option>
+                        <option>1+</option>
+                        <option>2+</option>
+                        <option>3+</option>
+                        <option>4+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Price Range</label>
+                    <select class="form-select">
+                        <option>Any Price</option>
+                        <option>$200K - $500K</option>
+                        <option>$500K - $1M</option>
+                        <option>$1M - $2M</option>
+                        <option>$2M+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-primary" style="padding: 14px 32px;"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section" id="listings">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Properties</h2>
+                <p>Handpicked homes in the best locations</p>
+            </div>
+            <div class="listings-grid">
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <span class="listing-badge">FOR SALE</span>
+                        <div class="listing-favorite"><i class="far fa-heart"></i></div>
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="listing-content">
+                        <div class="listing-price">$1,250,000</div>
+                        <div class="listing-address">123 Ocean View Drive</div>
+                        <div class="listing-location"><i class="fas fa-map-marker-alt"></i> Malibu, CA 90265</div>
+                        <div class="listing-features">
+                            <div class="listing-feature"><i class="fas fa-bed"></i> 5 Beds</div>
+                            <div class="listing-feature"><i class="fas fa-bath"></i> 4 Baths</div>
+                            <div class="listing-feature"><i class="fas fa-ruler-combined"></i> 4,200 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <span class="listing-badge">FOR SALE</span>
+                        <div class="listing-favorite"><i class="far fa-heart"></i></div>
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <div class="listing-content">
+                        <div class="listing-price">$875,000</div>
+                        <div class="listing-address">456 Downtown Loft</div>
+                        <div class="listing-location"><i class="fas fa-map-marker-alt"></i> New York, NY 10001</div>
+                        <div class="listing-features">
+                            <div class="listing-feature"><i class="fas fa-bed"></i> 3 Beds</div>
+                            <div class="listing-feature"><i class="fas fa-bath"></i> 2 Baths</div>
+                            <div class="listing-feature"><i class="fas fa-ruler-combined"></i> 1,800 sqft</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="listing-card">
+                    <div class="listing-image">
+                        <span class="listing-badge">NEW</span>
+                        <div class="listing-favorite"><i class="far fa-heart"></i></div>
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="listing-content">
+                        <div class="listing-price">$2,450,000</div>
+                        <div class="listing-address">789 Estate Lane</div>
+                        <div class="listing-location"><i class="fas fa-map-marker-alt"></i> Beverly Hills, CA 90210</div>
+                        <div class="listing-features">
+                            <div class="listing-feature"><i class="fas fa-bed"></i> 6 Beds</div>
+                            <div class="listing-feature"><i class="fas fa-bath"></i> 5 Baths</div>
+                            <div class="listing-feature"><i class="fas fa-ruler-combined"></i> 6,500 sqft</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Complete real estate solutions</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Buy a Home</h3>
+                    <p>Find your perfect property from our extensive listings.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tag"></i></div>
+                    <h3>Sell a Home</h3>
+                    <p>Get the best price with our expert marketing strategies.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-key"></i></div>
+                    <h3>Rentals</h3>
+                    <p>Find quality rental properties in prime locations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-calculator"></i></div>
+                    <h3>Mortgage Services</h3>
+                    <p>Connect with trusted lenders for financing options.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-images">
+                    <div class="about-img"><i class="fas fa-handshake"></i></div>
+                    <div class="about-img"><i class="fas fa-key"></i></div>
+                </div>
+                <div class="about-content">
+                    <h2>30 Years of Excellence in Real Estate</h2>
+                    <p>Prestige Properties was founded with a simple mission: to make luxury real estate accessible to everyone. Today, we're proud to be one of the most trusted names in the industry.</p>
+                    <p>Our team of experienced agents combines local expertise with innovative marketing to deliver exceptional results for buyers and sellers alike.</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <h4>2,500+</h4>
+                            <p>Properties Sold</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>1,800+</h4>
+                            <p>Happy Clients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>$2B+</h4>
+                            <p>Sales Volume</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="agents">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Agents</h2>
+                <p>Experienced professionals ready to help you</p>
+            </div>
+            <div class="agents-grid">
+                <div class="agent-card">
+                    <div class="agent-image"><i class="fas fa-user"></i></div>
+                    <div class="agent-info">
+                        <h3>Michael Roberts</h3>
+                        <p class="title">Senior Broker</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-image"><i class="fas fa-user"></i></div>
+                    <div class="agent-info">
+                        <h3>Sarah Mitchell</h3>
+                        <p class="title">Luxury Home Specialist</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-image"><i class="fas fa-user"></i></div>
+                    <div class="agent-info">
+                        <h3>David Chen</h3>
+                        <p class="title">Commercial Expert</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="agent-card">
+                    <div class="agent-image"><i class="fas fa-user"></i></div>
+                    <div class="agent-info">
+                        <h3>Jennifer Adams</h3>
+                        <p class="title">Rental Specialist</p>
+                        <div class="agent-contact">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Client Testimonials</h2>
+                <p style="opacity: 0.8;">What our clients say about us</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Michael and his team made finding our dream home effortless. Their expertise and attention to detail exceeded all our expectations."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JL</div>
+                        <div><strong>Jennifer & Luis</strong><span>Home Buyers</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Sold our home above asking price in just 5 days! The marketing and professional photography really made our property stand out."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RT</div>
+                        <div><strong>Robert Thompson</strong><span>Home Seller</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>Ready to Find Your Dream Home?</h2>
+            <p>Contact us today for a personalized property search</p>
+            <a href="tel:5551234567" class="btn btn-primary" style="background: white; color: var(--primary); margin-right: 16px;"><i class="fas fa-phone"></i> (555) 123-4567</a>
+            <a href="#" class="btn btn-outline" style="border-color: white;"><i class="fas fa-envelope"></i> Send Message</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fas fa-home"></i> Prestige Properties</div>
+                    <p>Your trusted partner in luxury real estate. Finding homes, building futures since 1995.</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Buy a Home</a></li>
+                        <li><a href="#">Sell a Home</a></li>
+                        <li><a href="#">Rentals</a></li>
+                        <li><a href="#">Mortgage Services</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Locations</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Beverly Hills</a></li>
+                        <li><a href="#">Malibu</a></li>
+                        <li><a href="#">New York</a></li>
+                        <li><a href="#">Miami</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>100 Rodeo Drive, Suite 200</li>
+                        <li>Beverly Hills, CA 90210</li>
+                        <li>(555) 123-4567</li>
+                        <li>info@prestigeproperties.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Prestige Properties. All rights reserved.</p>
+                <p>One Trust IT Web Design</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

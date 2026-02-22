@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunrise Medical Center - Compassionate Healthcare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0891b2;
+            --primary-dark: #0e7490;
+            --secondary: #1e293b;
+            --accent: #22d3ee;
+            --bg: #f0f9ff;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: white; padding: 20px 0; z-index: 1000; border-bottom: 1px solid #bae6fd; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; color: var(--primary); }
+        .logo i { font-size: 28px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--primary-dark); }
+        
+        .hero { min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, white 0%, var(--bg) 100%); padding-top: 80px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-content h1 { font-size: 56px; font-weight: 700; margin-bottom: 24px; color: var(--secondary); line-height: 1.1; }
+        .hero-content p { font-size: 20px; color: var(--text-light); margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; color: var(--secondary); border: 2px solid var(--secondary); }
+        .btn-outline:hover { background: var(--secondary); color: white; }
+        .hero-image { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 24px; height: 500px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero-image::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800') center/cover; opacity: 0.3; }
+        .hero-image i { font-size: 100px; color: rgba(255,255,255,0.5); position: relative; }
+        .emergency-banner { background: #ef4444; color: white; padding: 12px 0; text-align: center; font-weight: 600; }
+        .emergency-banner i { margin-right: 8px; }
+        
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; font-weight: 700; margin-bottom: 16px; color: var(--secondary); }
+        .section-header p { color: var(--text-light); font-size: 18px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .service-card { background: white; padding: 32px; border-radius: 16px; text-align: center; transition: all 0.3s; border: 1px solid #bae6fd; }
+        .service-card:hover { box-shadow: 0 20px 40px rgba(8, 145, 178, 0.15); transform: translateY(-4px); border-color: var(--primary); }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+        .service-icon i { font-size: 32px; color: white; }
+        .service-card h3 { font-size: 22px; margin-bottom: 12px; color: var(--secondary); }
+        .service-card p { color: var(--text-light); margin-bottom: 20px; }
+        .service-link { color: var(--primary); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .service-link:hover { gap: 12px; }
+        
+        .about-section { background: white; }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 24px; height: 500px; display: flex; align-items: center; justify-content: center; }
+        .about-image i { font-size: 120px; color: rgba(255,255,255,0.3); }
+        .about-content h2 { font-size: 42px; margin-bottom: 24px; color: var(--secondary); }
+        .about-content p { color: var(--text-light); margin-bottom: 20px; }
+        .credentials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 32px; }
+        .credential-item { display: flex; align-items: center; gap: 12px; padding: 16px; background: var(--bg); border-radius: 8px; }
+        .credential-item i { color: var(--primary); font-size: 20px; }
+        
+        .doctors-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .doctor-card { background: white; border-radius: 16px; overflow: hidden; text-align: center; transition: all 0.3s; border: 1px solid #bae6fd; }
+        .doctor-card:hover { box-shadow: 0 12px 24px rgba(8, 145, 178, 0.1); transform: translateY(-4px); }
+        .doctor-image { height: 260px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; align-items: center; justify-content: center; }
+        .doctor-image i { font-size: 80px; color: rgba(255,255,255,0.3); }
+        .doctor-info { padding: 24px; }
+        .doctor-info h3 { font-size: 20px; margin-bottom: 4px; color: var(--secondary); }
+        .doctor-info .specialty { color: var(--primary); font-weight: 500; margin-bottom: 12px; }
+        .doctor-info p { color: var(--text-light); font-size: 14px; margin-bottom: 16px; }
+        .doctor-btn { display: block; background: var(--bg); color: var(--primary); padding: 12px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .doctor-btn:hover { background: var(--primary); color: white; }
+        
+        .insurance-section { background: var(--bg); border-radius: 24px; padding: 60px; text-align: center; }
+        .insurance-grid { display: flex; justify-content: center; gap: 60px; margin-top: 40px; flex-wrap: wrap; }
+        .insurance-item { display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0.7; }
+        .insurance-item i { font-size: 40px; color: var(--primary); }
+        .insurance-item span { font-weight: 600; }
+        
+        .testimonials { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; }
+        .testimonials h2 { color: white; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card { background: rgba(255,255,255,0.15); padding: 32px; border-radius: 16px; backdrop-filter: blur(10px); }
+        .stars { color: #fbbf24; margin-bottom: 16px; }
+        .testimonial-text { font-style: italic; margin-bottom: 24px; opacity: 0.95; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar { width: 48px; height: 48px; background: white; color: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        
+        .booking { background: white; }
+        .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .booking-info h2 { font-size: 42px; margin-bottom: 24px; color: var(--secondary); }
+        .booking-info p { color: var(--text-light); margin-bottom: 32px; }
+        .contact-cards { display: flex; flex-direction: column; gap: 16px; }
+        .contact-card { display: flex; align-items: center; gap: 16px; padding: 20px; background: var(--bg); border-radius: 12px; }
+        .contact-icon { width: 48px; height: 48px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+        .contact-icon i { font-size: 20px; color: white; }
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--secondary); }
+        .form-input, .form-select, .form-textarea { width: 100%; padding: 14px 18px; border: 1px solid #bae6fd; border-radius: 8px; font-size: 15px; transition: border-color 0.2s; }
+        .form-input:focus, .form-select:focus, .form-textarea:focus { outline: none; border-color: var(--primary); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-brand i { color: var(--accent); }
+        .footer p { opacity: 0.7; margin-bottom: 20px; }
+        .footer h4 { margin-bottom: 20px; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 14px; opacity: 0.5; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-btns { flex-direction: column; }
+            .hero-image { height: 300px; }
+            .services-grid, .about-grid, .doctors-grid, .testimonials-grid, .booking-grid, .footer-grid { grid-template-columns: 1fr; }
+            .insurance-grid { gap: 30px; }
+            .form-row { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="emergency-banner">
+        <i class="fas fa-ambulance"></i> For medical emergencies, call 911 immediately
+    </div>
+    
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-heart-pulse"></i> Sunrise Medical</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#doctors">Our Doctors</a></li>
+                <li><a href="#insurance">Insurance</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta"><i class="fas fa-calendar"></i> Book Appointment</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Your Health, Our Priority</h1>
+                    <p>Compassionate, comprehensive healthcare for you and your family. Expert physicians, modern facilities, and personalized care.</p>
+                    <div class="hero-btns">
+                        <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar"></i> Schedule Visit</a>
+                        <a href="#services" class="btn btn-outline"><i class="fas fa-info-circle"></i> Our Services</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-user-md"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Medical Services</h2>
+                <p>Comprehensive healthcare for all ages</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                    <h3>Primary Care</h3>
+                    <p>Annual checkups, preventive care, and ongoing health management.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3>Pediatrics</h3>
+                    <p>Specialized care for infants, children, and adolescents.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Cardiology</h3>
+                    <p>Heart health screenings, diagnostics, and treatment.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bone"></i></div>
+                    <h3>Orthopedics</h3>
+                    <p>Bone and joint care, sports medicine, and rehabilitation.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Mental Health</h3>
+                    <p>Counseling, therapy, and psychiatric services.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-flask"></i></div>
+                    <h3>Lab Services</h3>
+                    <p>On-site diagnostics and laboratory testing.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <i class="fas fa-hospital-user"></i>
+                </div>
+                <div class="about-content">
+                    <h2>Compassionate Care Since 1995</h2>
+                    <p>Sunrise Medical Center was founded on a simple principle: every patient deserves personalized, compassionate healthcare. Today, we continue that legacy with state-of-the-art facilities and a team of dedicated physicians.</p>
+                    <p>Our approach combines cutting-edge medicine with genuine care, ensuring you receive both the best treatment and the attention you deserve.</p>
+                    <div class="credentials">
+                        <div class="credential-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Board-Certified Physicians</span>
+                        </div>
+                        <div class="credential-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Modern Facilities</span>
+                        </div>
+                        <div class="credential-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Same-Day Appointments</span>
+                        </div>
+                        <div class="credential-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Patient-Centered Care</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="doctors">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Physicians</h2>
+                <p>Experienced doctors dedicated to your health</p>
+            </div>
+            <div class="doctors-grid">
+                <div class="doctor-card">
+                    <div class="doctor-image"><i class="fas fa-user"></i></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p class="specialty">Family Medicine</p>
+                        <p>20+ years of experience in primary care</p>
+                        <a href="#contact" class="doctor-btn">Book Appointment</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image"><i class="fas fa-user"></i></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <p class="specialty">Cardiology</p>
+                        <p>Specialist in heart health and prevention</p>
+                        <a href="#contact" class="doctor-btn">Book Appointment</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image"><i class="fas fa-user"></i></div>
+                    <div class="doctor-info">
+                        <h3>Dr. Emily Rodriguez</h3>
+                        <p class="specialty">Pediatrics</p>
+                        <p>Dedicated to children's health and wellness</p>
+                        <a href="#contact" class="doctor-btn">Book Appointment</a>
+                    </div>
+                </div>
+                <div class="doctor-card">
+                    <div class="doctor-image"><i class="fas fa-user"></i></div>
+                    <div class="doctor-info">
+                        <h3>Dr. James Williams</h3>
+                        <p class="specialty">Orthopedics</p>
+                        <p>Expert in joint replacement and sports medicine</p>
+                        <a href="#contact" class="doctor-btn">Book Appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="insurance">
+        <div class="container">
+            <div class="insurance-section">
+                <div class="section-header">
+                    <h2>Insurance We Accept</h2>
+                    <p>We work with most major insurance providers</p>
+                </div>
+                <div class="insurance-grid">
+                    <div class="insurance-item"><i class="fas fa-notes-medical"></i><span>Blue Cross</span></div>
+                    <div class="insurance-item"><i class="fas fa-notes-medical"></i><span>Aetna</span></div>
+                    <div class="insurance-item"><i class="fas fa-notes-medical"></i><span>United Healthcare</span></div>
+                    <div class="insurance-item"><i class="fas fa-notes-medical"></i><span>Cigna</span></div>
+                    <div class="insurance-item"><i class="fas fa-notes-medical"></i><span>Medicare</span></div>
+                    <div class="insurance-item"><i class="fas fa-notes-medical"></i><span>Medicaid</span></div>
+                </div>
+                <p style="margin-top: 32px; color: var(--text-light);">Don't see your insurance? <a href="#contact" style="color: var(--primary); font-weight: 600;">Contact us</a> to verify coverage.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Patient Testimonials</h2>
+                <p style="opacity: 0.8;">What our patients say about us</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Dr. Johnson has been our family doctor for 10 years. She truly cares about each patient and takes time to listen. The staff is always friendly and helpful."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MP</div>
+                        <div><strong>Maria P.</strong><span>Patient since 2014</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"The pediatric department is amazing. My kids actually look forward to their visits! The nurses are patient and gentle. Couldn't recommend more highly."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RK</div>
+                        <div><strong>Robert K.</strong><span>Parent of 2</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"After struggling with heart issues for years, Dr. Chen finally gave me answers and a treatment plan that works. I'm feeling better than I have in a decade."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JT</div>
+                        <div><strong>James T.</strong><span>Cardiology Patient</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section booking" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Request an Appointment</h2>
+                <p>We're here to help you get the care you need</p>
+            </div>
+            <div class="booking-grid">
+                <div class="booking-info">
+                    <h2>Get in Touch</h2>
+                    <p>Ready to schedule your visit? Fill out the form or reach out directly using the information below.</p>
+                    <div class="contact-cards">
+                        <div class="contact-card">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <strong>Phone</strong>
+                                <p style="margin: 0; color: var(--text-light);">(555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <strong>Address</strong>
+                                <p style="margin: 0; color: var(--text-light);">456 Health Blvd, Suite 200<br>Hometown, USA 12345</p>
+                            </div>
+                        </div>
+                        <div class="contact-card">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div>
+                                <strong>Hours</strong>
+                                <p style="margin: 0; color: var(--text-light);">Mon-Fri: 8AM - 6PM<br>Sat: 9AM - 1PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-input" placeholder="Full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-input" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Preferred Provider</label>
+                            <select class="form-select">
+                                <option>Any Available Doctor</option>
+                                <option>Dr. Sarah Johnson</option>
+                                <option>Dr. Michael Chen</option>
+                                <option>Dr. Emily Rodriguez</option>
+                                <option>Dr. James Williams</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Preferred Date</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Insurance Provider</label>
+                            <select class="form-select">
+                                <option>Select insurance...</option>
+                                <option>Blue Cross</option>
+                                <option>Aetna</option>
+                                <option>United Healthcare</option>
+                                <option>Cigna</option>
+                                <option>Other / Self-Pay</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Reason for Visit</label>
+                        <textarea class="form-textarea" rows="4" placeholder="Please describe your symptoms or reason for visit..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-paper-plane"></i> Request Appointment</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fas fa-heart-pulse"></i> Sunrise Medical</div>
+                    <p>Providing compassionate, comprehensive healthcare for our community since 1995.</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Primary Care</a></li>
+                        <li><a href="#">Pediatrics</a></li>
+                        <li><a href="#">Cardiology</a></li>
+                        <li><a href="#">Orthopedics</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Patient Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Patient Portal</a></li>
+                        <li><a href="#">Insurance Info</a></li>
+                        <li><a href="#">Forms</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>456 Health Blvd, Suite 200</li>
+                        <li>Hometown, USA 12345</li>
+                        <li>(555) 123-4567</li>
+                        <li>info@sunrisemedical.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Sunrise Medical Center. All rights reserved. | HIPAA Compliant</p>
+                <p>One Trust IT Web Design</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

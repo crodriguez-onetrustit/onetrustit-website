@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Thumb Junk Removal | Professional Junk Removal Services</title>
+    <meta name="description" content="Professional junk removal services. We haul away junk, debris, and unwanted items from your home or business. Fast, affordable, and eco-friendly.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #16a34a;
+            --primary-dark: #15803d;
+            --primary-light: #22c55e;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --bg-dark: #f1f5f9;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Navigation */
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--primary); }
+        .logo svg { width: 40px; height: 40px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { font-weight: 500; font-size: 15px; color: var(--text); transition: color 0.2s; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--primary); transition: width 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 8px; font-weight: 600; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        
+        /* Hero */
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding-top: 80px; background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #f0fdf4 100%); }
+        .hero::before { content: ''; position: absolute; top: -50%; right: -20%; width: 80%; height: 150%; background: radial-gradient(circle, rgba(22, 163, 74, 0.08) 0%, transparent 70%); }
+        .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+        .hero-content h1 { font-size: 56px; line-height: 1.1; margin-bottom: 24px; color: var(--secondary); }
+        .hero-content h1 span { color: var(--primary); font-style: italic; }
+        .hero-content p { font-size: 20px; color: var(--text-muted); margin-bottom: 32px; max-width: 500px; }
+        .hero-buttons { display: flex; gap: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--primary); color: white; }
+        .hero-image { position: relative; }
+        .hero-image-main { width: 100%; height: 500px; background: var(--primary); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 120px; color: white; box-shadow: var(--shadow-lg); }
+        .hero-stats { display: flex; gap: 40px; margin-top: 40px; }
+        .hero-stat { text-align: center; }
+        .hero-stat-value { font-size: 36px; font-weight: 800; color: var(--primary); }
+        .hero-stat-label { font-size: 14px; color: var(--text-muted); }
+        
+        /* Services */
+        .services { padding: 100px 0; background: white; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-label { display: inline-block; background: rgba(22, 163, 74, 0.1); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; margin-bottom: 16px; }
+        .section-title { font-size: 42px; margin-bottom: 16px; }
+        .section-subtitle { font-size: 18px; color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .service-card { background: var(--bg); border-radius: 20px; padding: 40px 30px; transition: all 0.3s; border: 1px solid transparent; }
+        .service-card:hover { background: white; border-color: #e2e8f0; transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .service-icon { width: 70px; height: 70px; background: var(--primary); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; margin-bottom: 24px; }
+        .service-card h3 { font-size: 22px; margin-bottom: 12px; }
+        .service-card p { color: var(--text-muted); margin-bottom: 20px; }
+        .service-link { color: var(--primary); font-weight: 600; display: inline-flex; align-items: center; gap: 8px; }
+        .service-link:hover { gap: 12px; }
+        
+        /* About */
+        .about { padding: 100px 0; background: var(--bg); }
+        .about .container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-images { position: relative; }
+        .about-main { width: 100%; height: 400px; background: var(--primary); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 80px; color: white; }
+        .about-badge { position: absolute; bottom: -30px; right: -30px; background: white; padding: 24px; border-radius: 16px; box-shadow: var(--shadow-lg); text-align: center; }
+        .about-badge-value { font-size: 36px; font-weight: 800; color: var(--primary); }
+        .about-badge-label { font-size: 14px; color: var(--text-muted); }
+        .about-content h2 { font-size: 42px; margin-bottom: 24px; }
+        .about-content p { color: var(--text-muted); margin-bottom: 24px; font-size: 17px; }
+        .about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 32px; }
+        .about-feature { display: flex; align-items: center; gap: 12px; }
+        .about-feature-icon { width: 24px; height: 24px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 12px; }
+        
+        /* Process */
+        .process { padding: 100px 0; background: white; }
+        .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .process-card { text-align: center; position: relative; }
+        .process-card::after { content: ''; position: absolute; top: 40px; right: -15px; width: 30px; height: 2px; background: #e2e8f0; }
+        .process-card:last-child::after { display: none; }
+        .process-number { width: 80px; height: 80px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: white; margin: 0 auto 24px; }
+        .process-card h3 { font-size: 20px; margin-bottom: 12px; }
+        .process-card p { color: var(--text-muted); font-size: 15px; }
+        
+        /* Testimonials */
+        .testimonials { padding: 100px 0; background: var(--primary); color: white; }
+        .testimonials .section-label { background: rgba(255,255,255,0.2); color: white; }
+        .testimonials .section-title { color: white; }
+        .testimonials .section-subtitle { color: rgba(255,255,255,0.8); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+        .testimonial-card { background: white; color: var(--text); border-radius: 20px; padding: 32px; }
+        .testimonial-stars { color: var(--accent); font-size: 18px; margin-bottom: 16px; }
+        .testimonial-text { font-size: 17px; margin-bottom: 24px; line-height: 1.7; }
+        .testimonial-author { display: flex; align-items: center; gap: 16px; }
+        .testimonial-avatar { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; }
+        .testimonial-name { font-weight: 600; }
+        .testimonial-role { font-size: 14px; color: var(--text-muted); }
+        
+        /* Areas */
+        .areas { padding: 100px 0; background: var(--bg); }
+        .areas-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .area-card { background: white; padding: 24px; border-radius: 12px; text-align: center; transition: all 0.2s; border: 1px solid #e2e8f0; }
+        .area-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        .area-card h4 { color: var(--primary); margin-bottom: 8px; }
+        .area-card p { font-size: 14px; color: var(--text-muted); }
+        
+        /* CTA */
+        .cta { padding: 100px 0; background: var(--secondary); color: white; text-align: center; }
+        .cta h2 { font-size: 42px; margin-bottom: 16px; }
+        .cta p { font-size: 20px; opacity: 0.8; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+        .cta .btn-primary { background: var(--primary); }
+        .cta .btn-secondary { border-color: white; color: white; }
+        
+        /* Contact */
+        .contact { padding: 100px 0; background: white; }
+        .contact .container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 60px; }
+        .contact-info h2 { font-size: 36px; margin-bottom: 24px; }
+        .contact-info p { color: var(--text-muted); margin-bottom: 40px; }
+        .contact-details { margin-bottom: 40px; }
+        .contact-item { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+        .contact-icon { width: 50px; height: 50px; background: rgba(22, 163, 74, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--primary); }
+        .contact-item-text strong { display: block; margin-bottom: 4px; }
+        .contact-item-text span { color: var(--text-muted); }
+        .contact-form { background: var(--bg); padding: 40px; border-radius: 20px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 14px 18px; border: 1px solid #e2e8f0; border-radius: 10px; font-size: 16px; transition: all 0.2s; background: white; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1); }
+        .form-group textarea { min-height: 140px; resize: vertical; }
+        .form-submit { width: 100%; padding: 18px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 18px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .form-submit:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        
+        /* Footer */
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        footer .container { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { display: flex; align-items: center; gap: 12px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--primary-light); margin-bottom: 16px; }
+        .footer-brand svg { width: 40px; height: 40px; }
+        .footer p { color: rgba(255,255,255,0.7); margin-bottom: 24px; max-width: 300px; }
+        .footer-social { display: flex; gap: 12px; }
+        .footer-social a { width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .footer-social a:hover { background: var(--primary); }
+        .footer-title { font-weight: 600; margin-bottom: 20px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); transition: color 0.2s; }
+        .footer-links a:hover { color: var(--primary-light); }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.5); font-size: 14px; }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero .container { grid-template-columns: 1fr; text-align: center; }
+            .hero-content p { margin: 0 auto 32px; }
+            .hero-buttons { justify-content: center; }
+            .hero-stats { justify-content: center; }
+            .hero-image { display: none; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .about .container { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-card::after { display: none; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .contact .container { grid-template-columns: 1fr; }
+            footer .container { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content h1 { font-size: 36px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .areas-grid { grid-template-columns: repeat(2, 1fr); }
+            .form-row { grid-template-columns: 1fr; }
+            footer .container { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="#16a34a"/>
+                    <path d="M12 28V12h6l6 10 6-10h6v16h-5v-9l-3.5 5.83L20 19v9h-5v-8l-3-5v13H12z" fill="white"/>
+                </svg>
+                Green Thumb Junk Removal
+            </a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#process">How It Works</a></li>
+                <li><a href="#areas">Service Area</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="nav-cta">Get Free Quote</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Clear Out the Clutter, <span>Keep the Green</span></h1>
+                <p>Professional junk removal services that help you reclaim your space. Fast, affordable, and eco-friendly disposal solutions for homes and businesses.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary"><i class="fas fa-quote-left"></i> Get Free Quote</a>
+                    <a href="#services" class="btn btn-secondary">Our Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">10K+</div>
+                        <div class="hero-stat-label">Jobs Completed</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">98%</div>
+                        <div class="hero-stat-label">Customer Satisfaction</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-value">24hr</div>
+                        <div class="hero-stat-label">Average Response</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-main">
+                    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M100 20L120 80H180L140 140L160 200L100 160L40 200L60 140L20 80H80L100 20Z" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Our Services</span>
+                <h2 class="section-title">Complete Junk Removal Solutions</h2>
+                <p class="section-subtitle">From single items to full estate cleanouts, we handle it all with professionalism and care.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Residential Junk Removal</h3>
+                    <p>Clear out garages, basements, attics, and whole homes. We remove furniture, appliances, electronics, and more.</p>
+                    <a href="#contact" class="service-link">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-building"></i></div>
+                    <h3>Commercial Junk Removal</h3>
+                    <p>Office cleanouts, retail space clearance, construction debris removal, and scheduled commercial services.</p>
+                    <a href="#contact" class="service-link">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-truck-loading"></i></div>
+                    <h3>Estate Cleanouts</h3>
+                    <p>Respectful and thorough cleanouts for estates, downsizing, and moving situations. We handle everything.</p>
+                    <a href="#contact" class="service-link">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-recycle"></i></div>
+                    <h3>Eco-Friendly Disposal</h3>
+                    <p>We recycle and donate up to 70% of items removed. Responsible disposal is our priority.</p>
+                    <a href="#contact" class="service-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tree"></i></div>
+                    <h3>Yard Waste Removal</h3>
+                    <p>Brush, branches, leaves, and outdoor debris. Get your yard back in shape quickly.</p>
+                    <a href="#contact" class="service-link">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-dumpster"></i></div>
+                    <h3>Dumpster Rental</h3>
+                    <p>Need ongoing disposal? We offer dumpster rental services for projects of any size.</p>
+                    <a href="#contact" class="service-link">Get Started <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-images">
+                <div class="about-main">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M60 10L75 45H110L80 85L95 120L60 90L25 120L40 85L10 45H45L60 10Z" fill="white"/>
+                    </svg>
+                </div>
+                <div class="about-badge">
+                    <div class="about-badge-value">15+</div>
+                    <div class="about-badge-label">Years Experience</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-label">About Green Thumb</span>
+                <h2>Local Junk Removal Done Right</h2>
+                <p>Founded on the principles of customer service and environmental responsibility, Green Thumb Junk Removal has been serving our community with reliable, affordable junk removal services since 2009.</p>
+                <p>We believe that clearing out clutter shouldn't hurt the environment. That's why we've built our business around sustainable disposal practices, recycling and donating whenever possible.</p>
+                <div class="about-features">
+                    <div class="about-feature">
+                        <div class="about-feature-icon"><i class="fas fa-check"></i></div>
+                        <span>Licensed & Insured</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon"><i class="fas fa-check"></i></div>
+                        <span>Upfront Pricing</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon"><i class="fas fa-check"></i></div>
+                        <span>Same Day Service</span>
+                    </div>
+                    <div class="about-feature">
+                        <div class="about-feature-icon"><i class="fas fa-check"></i></div>
+                        <span>Eco-Friendly</span>
+                    </div>
+                </div>
+                <a href="#contact" class="btn btn-primary"><i class="fas fa-phone"></i> Call Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">How It Works</span>
+                <h2 class="section-title">Simple 4-Step Process</h2>
+                <p class="section-subtitle">Getting rid of junk has never been easier.</p>
+            </div>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-number">1</div>
+                    <h3>Get a Quote</h3>
+                    <p>Contact us with details about your junk. We'll provide a free, upfront price estimate.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">2</div>
+                    <h3>Schedule</h3>
+                    <p>Choose a convenient time for pickup. We offer flexible scheduling, including weekends.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">3</div>
+                    <h3>We Haul It</h3>
+                    <p>Our team arrives on time, loads everything, and hauls it away. No hidden fees.</p>
+                </div>
+                <div class="process-card">
+                    <div class="process-number">4</div>
+                    <h3>Done!</h3>
+                    <p>Enjoy your clear space. We handle all the disposal responsibly.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Testimonials</span>
+                <h2 class="section-title">What Our Customers Say</h2>
+                <p class="section-subtitle">Real feedback from real customers who trusted us with their junk removal needs.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Green Thumb made cleaning out my late mother's estate so much easier. They were respectful, efficient, and even donated many items to local charities. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MK</div>
+                        <div>
+                            <div class="testimonial-name">Margaret K.</div>
+                            <div class="testimonial-role">Estate Cleanout</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"We used them for our office renovation cleanup. Showed up on time, worked fast, and the price was fair. Will definitely use again for future projects."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">RJ</div>
+                        <div>
+                            <div class="testimonial-name">Robert J.</div>
+                            <div class="testimonial-role">Commercial Client</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Saved me so much time and backache! They cleared out my garage in under an hour. Great service, friendly team, and I felt good knowing they recycled most of the items."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SL</div>
+                        <div>
+                            <div class="testimonial-name">Susan L.</div>
+                            <div class="testimonial-role">Residential Customer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Areas -->
+    <section class="areas" id="areas">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Service Area</span>
+                <h2 class="section-title">Proudly Serving Your Community</h2>
+                <p class="section-subtitle">Fast, reliable junk removal services throughout the region.</p>
+            </div>
+            <div class="areas-grid">
+                <div class="area-card">
+                    <h4>Springfield</h4>
+                    <p>And surrounding areas</p>
+                </div>
+                <div class="area-card">
+                    <h4>Riverside</h4>
+                    <p>Full service coverage</p>
+                </div>
+                <div class="area-card">
+                    <h4>Oak Valley</h4>
+                    <p>Residential & Commercial</p>
+                </div>
+                <div class="area-card">
+                    <h4>Maple Heights</h4>
+                    <p>Same day available</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>Ready to Clear Out the Clutter?</h2>
+            <p>Get a free, no-obligation quote today. Fast response guaranteed.</p>
+            <div class="cta-buttons">
+                <a href="tel:555-123-4567" class="btn btn-primary"><i class="fas fa-phone"></i> Call (555) 123-4567</a>
+                <a href="#quote-form" class="btn btn-secondary">Request Quote Online</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact">
+        <div class="container">
+            <div class="contact-info">
+                <h2>Get Your Free Quote</h2>
+                <p>Fill out the form or give us a call. We respond within 24 hours with a detailed, no-obligation quote.</p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div class="contact-item-text">
+                            <strong>Phone</strong>
+                            <span>(555) 123-4567</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-item-text">
+                            <strong>Email</strong>
+                            <span>info@greenthumbjunk.com</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-item-text">
+                            <strong>Address</strong>
+                            <span>123 Green Street, Springfield, ST 12345</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-item-text">
+                            <strong>Hours</strong>
+                            <span>Mon-Sat: 7am-7pm | Sun: 8am-5pm</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="quote-form" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Your Name *</label>
+                        <input type="text" required placeholder="John Smith">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" required placeholder="(555) 123-4567">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Service Type *</label>
+                        <select required>
+                            <option value="">Select a service...</option>
+                            <option value="residential">Residential Junk Removal</option>
+                            <option value="commercial">Commercial Junk Removal</option>
+                            <option value="estate">Estate Cleanout</option>
+                            <option value="yard">Yard Waste Removal</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Address & Description *</label>
+                    <textarea required placeholder="Please describe what needs to be removed and provide the pickup address..."></textarea>
+                </div>
+                <button type="submit" class="form-submit">Get Free Quote</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div>
+                <div class="footer-brand">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="#22c55e"/>
+                        <path d="M12 28V12h6l6 10 6-10h6v16h-5v-9l-3.5 5.83L20 19v9h-5v-8l-3-5v13H12z" fill="white"/>
+                    </svg>
+                    Green Thumb Junk Removal
+                </div>
+                <p>Professional, eco-friendly junk removal services for homes and businesses. Clear the clutter, keep the green.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Residential Removal</a></li>
+                    <li><a href="#">Commercial Removal</a></li>
+                    <li><a href="#">Estate Cleanouts</a></li>
+                    <li><a href="#">Yard Waste</a></li>
+                    <li><a href="#">Dumpster Rental</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#process">How It Works</a></li>
+                    <li><a href="#">Service Area</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Support</h4>
+                <ul class="footer-links">
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2025 Green Thumb Junk Removal. All rights reserved.</p>
+            <p>Licensed & Insured | License #12345</p>
+        </div>
+    </footer>
+
+    <script>
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you! We have received your request and will contact you within 24 hours.');
+            e.target.reset();
+        }
+        
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</body>
+</html>

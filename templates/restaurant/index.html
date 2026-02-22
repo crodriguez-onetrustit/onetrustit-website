@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Bella Italia - Fine Dining Restaurant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #c2410c;
+            --primary-dark: #9a3412;
+            --secondary: #1c1917;
+            --accent: #fbbf24;
+            --bg: #fef2f2;
+            --text: #292524;
+            --text-light: #78716c;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: white; padding: 20px 0; z-index: 1000; border-bottom: 1px solid #fecaca; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--primary); }
+        .logo i { font-size: 28px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: background 0.2s; }
+        .nav-cta:hover { background: var(--primary-dark); color: white; }
+        
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920') center/cover; color: white; padding-top: 80px; }
+        .hero-content { max-width: 700px; padding: 40px; }
+        .hero h1 { font-size: 56px; margin-bottom: 20px; line-height: 1.1; }
+        .hero p { font-size: 20px; opacity: 0.9; margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 16px; justify-content: center; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; color: white; border: 2px solid white; }
+        .btn-outline:hover { background: white; color: var(--primary); }
+        
+        .section { padding: 100px 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; color: var(--secondary); margin-bottom: 16px; }
+        .section-header p { color: var(--text-light); font-size: 18px; }
+        
+        .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .menu-category { background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+        .menu-category h3 { font-size: 28px; color: var(--primary); margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid #fecaca; display: flex; align-items: center; gap: 12px; }
+        .menu-item { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid #fecaca; }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item-info h4 { font-size: 18px; margin-bottom: 4px; }
+        .menu-item-info p { color: var(--text-light); font-size: 14px; }
+        .menu-item-price { font-size: 20px; font-weight: 700; color: var(--primary); }
+        
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-image { border-radius: 16px; overflow: hidden; }
+        .about-image img { width: 100%; height: 500px; object-fit: cover; }
+        .about-content h2 { font-size: 42px; margin-bottom: 24px; color: var(--secondary); }
+        .about-content p { color: var(--text-light); margin-bottom: 20px; font-size: 17px; }
+        .features-list { list-style: none; margin-top: 24px; }
+        .features-list li { padding: 12px 0; display: flex; align-items: center; gap: 12px; font-weight: 500; }
+        .features-list li i { color: var(--primary); }
+        
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .gallery-item { border-radius: 12px; overflow: hidden; aspect-ratio: 1; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        
+        .reviews-section { background: var(--secondary); color: white; }
+        .reviews-section h2 { color: white; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .review-card { background: rgba(255,255,255,0.1); padding: 32px; border-radius: 16px; }
+        .stars { color: var(--accent); margin-bottom: 16px; }
+        .review-text { font-style: italic; margin-bottom: 20px; opacity: 0.9; }
+        .review-author { display: flex; align-items: center; gap: 12px; }
+        .review-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        
+        .reservation { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center; }
+        .reservation h2 { color: white; }
+        .reservation p { opacity: 0.9; margin-bottom: 32px; font-size: 18px; }
+        .form-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+        .form-input { padding: 16px 24px; border-radius: 8px; border: none; font-size: 16px; min-width: 200px; }
+        
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-brand i { color: var(--primary); }
+        .footer p { opacity: 0.7; margin-bottom: 20px; }
+        .footer h4 { margin-bottom: 20px; font-size: 16px; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; opacity: 0.5; font-size: 14px; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 36px; }
+            .menu-grid, .about-grid, .reviews-grid, .footer-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-utensils"></i> La Bella Italia</a>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#reservation" class="nav-cta">Reserve a Table</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Authentic Italian Cuisine in the Heart of Downtown</h1>
+            <p>Experience the flavors of Italy with locally-sourced ingredients and traditional recipes passed down through generations.</p>
+            <div class="hero-btns">
+                <a href="#reservation" class="btn btn-primary"><i class="fas fa-calendar"></i> Make a Reservation</a>
+                <a href="#menu" class="btn btn-outline"><i class="fas fa-utensils"></i> View Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Menu</h2>
+                <p>Handcrafted dishes made with the finest ingredients</p>
+            </div>
+            <div class="menu-grid">
+                <div class="menu-category">
+                    <h3><i class="fas fa-star"></i> Antipasti</h3>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Bruschetta Classica</h4>
+                            <p>Grilled bread, tomatoes, garlic, basil, olive oil</p>
+                        </div>
+                        <span class="menu-item-price">$14</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Calamari Fritti</h4>
+                            <p>Crispy fried calamari, marinara sauce, lemon</p>
+                        </div>
+                        <span class="menu-item-price">$18</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Caprese Salad</h4>
+                            <p>Fresh mozzarella, tomatoes, basil, balsamic glaze</p>
+                        </div>
+                        <span class="menu-item-price">$16</span>
+                    </div>
+                </div>
+                <div class="menu-category">
+                    <h3><i class="fas fa-pasta"></i> Primi Piatti</h3>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Spaghetti Carbonara</h4>
+                            <p>Traditional Roman recipe, pancetta, egg, pecorino</p>
+                        </div>
+                        <span class="menu-item-price">$24</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Fettuccine Alfredo</h4>
+                            <p>Fresh pasta, butter, parmesan cream sauce</p>
+                        </div>
+                        <span class="menu-item-price">$22</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Lasagna Bolognese</h4>
+                            <p>Layers of pasta, meat sauce, béchamel, parmesan</p>
+                        </div>
+                        <span class="menu-item-price">$26</span>
+                    </div>
+                </div>
+                <div class="menu-category">
+                    <h3><i class="fas fa-drumstick-bite"></i> Secondi</h3>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Osso Buco</h4>
+                            <p>Braised veal shanks, gremolata, risotto Milanese</p>
+                        </div>
+                        <span class="menu-item-price">$42</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Chicken Marsala</h4>
+                            <p>Pan-seared chicken, mushroom marsala sauce, roasted potatoes</p>
+                        </div>
+                        <span class="menu-item-price">$32</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Grilled Branzino</h4>
+                            <p>Mediterranean sea bass, lemon herb butter, seasonal vegetables</p>
+                        </div>
+                        <span class="menu-item-price">$38</span>
+                    </div>
+                </div>
+                <div class="menu-category">
+                    <h3><i class="fas fa-cheese"></i> Dolci</h3>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Tiramisu</h4>
+                            <p>Classic Italian dessert, espresso-soaked ladyfingers, mascarpone</p>
+                        </div>
+                        <span class="menu-item-price">$12</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Panna Cotta</h4>
+                            <p>Vanilla cream, berry compote</p>
+                        </div>
+                        <span class="menu-item-price">$10</span>
+                    </div>
+                    <div class="menu-item">
+                        <div class="menu-item-info">
+                            <h4>Cannoli Siciliani</h4>
+                            <p>Sweet ricotta filling, chocolate chips, pistachio</p>
+                        </div>
+                        <span class="menu-item-price">$11</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about" style="background: white;">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800" alt="Chef cooking">
+                </div>
+                <div class="about-content">
+                    <h2>A Tradition of Excellence Since 1985</h2>
+                    <p>La Bella Italia was founded by Chef Marco Bellini, who brought the authentic recipes from his grandmother's kitchen in Tuscany to America. Today, his son Alessandro continues the legacy.</p>
+                    <p>Our commitment to quality means we source ingredients from local farmers and import specialty items directly from Italy.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> Farm-to-table freshness</li>
+                        <li><i class="fas fa-check-circle"></i> Imported Italian ingredients</li>
+                        <li><i class="fas fa-check-circle"></i> Award-winning wine selection</li>
+                        <li><i class="fas fa-check-circle"></i> Authentic wood-fired pizza</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Gallery</h2>
+                <p>A glimpse into the La Bella Italia experience</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400" alt="Restaurant interior"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Fine dining dish"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400" alt="Wine selection"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400" alt="Outdoor seating"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400" alt="Fresh salad"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400" alt="Chef preparing food"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Guests Say</h2>
+                <p style="opacity: 0.8;">Over 500 five-star reviews</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"The best Italian food I've had outside of Rome. The osso buco was perfection, and the tiramisu transported me back to Italy."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JM</div>
+                        <div>
+                            <strong>James M.</strong>
+                            <div style="font-size: 12px; opacity: 0.7;">Google Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"A hidden gem! The wine list is incredible, and the service made us feel like family. We'll definitely be back."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">SK</div>
+                        <div>
+                            <strong>Sarah K.</strong>
+                            <div style="font-size: 12px; opacity: 0.7;">Yelp Review</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="review-text">"Perfect for a romantic dinner. The ambiance, the food, the service - everything was exceptional. Highly recommend!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">RL</div>
+                        <div>
+                            <strong>Robert L.</strong>
+                            <div style="font-size: 12px; opacity: 0.7;">TripAdvisor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="reservation">
+        <div class="container">
+            <div class="section-header">
+                <h2>Reserve Your Table</h2>
+                <p>Join us for an unforgettable dining experience</p>
+            </div>
+            <form style="max-width: 600px; margin: 0 auto;">
+                <div class="form-row">
+                    <input type="text" class="form-input" placeholder="Your Name">
+                    <input type="email" class="form-input" placeholder="Email Address">
+                </div>
+                <div class="form-row">
+                    <input type="tel" class="form-input" placeholder="Phone Number">
+                    <select class="form-input">
+                        <option>Number of Guests</option>
+                        <option>2 guests</option>
+                        <option>3 guests</option>
+                        <option>4 guests</option>
+                        <option>5 guests</option>
+                        <option>6+ guests</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <input type="date" class="form-input">
+                    <select class="form-input">
+                        <option>Preferred Time</option>
+                        <option>5:00 PM</option>
+                        <option>6:00 PM</option>
+                        <option>7:00 PM</option>
+                        <option>8:00 PM</option>
+                        <option>9:00 PM</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;"><i class="fas fa-calendar-check"></i> Request Reservation</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fas fa-utensils"></i> La Bella Italia</div>
+                    <p>Authentic Italian cuisine served with passion and tradition since 1985. Experience the taste of Italy in every bite.</p>
+                    <div style="display: flex; gap: 16px; margin-top: 20px;">
+                        <a href="#" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Hours</h4>
+                    <ul class="footer-links">
+                        <li>Mon - Thu: 5PM - 10PM</li>
+                        <li>Fri - Sat: 5PM - 11PM</li>
+                        <li>Sunday: 4PM - 9PM</li>
+                        <li>Lunch (Fri-Sun): 11AM-2PM</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>123 Main Street</li>
+                        <li>Downtown, NY 10001</li>
+                        <li>(555) 123-4567</li>
+                        <li>info@labellaitalia.com</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#reservation">Reservations</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 La Bella Italia. All rights reserved. | One Trust IT Web Design</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IronForge Fitness - Transform Your Body</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --secondary: #1e293b;
+            --accent: #fbbf24;
+            --bg: #0f172a;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(20px); padding: 20px 0; z-index: 1000; border-bottom: 1px solid rgba(220, 38, 38, 0.2); }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 800; color: white; }
+        .logo i { font-size: 28px; color: var(--primary); }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: white; }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--primary-dark); box-shadow: 0 0 30px rgba(220, 38, 38, 0.4); }
+        
+        .hero { min-height: 100vh; display: flex; align-items: center; background: linear-gradient(135deg, var(--secondary) 0%, #000 100%); padding-top: 80px; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920') center/cover; opacity: 0.15; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; }
+        .hero-content { max-width: 700px; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.2); border: 1px solid rgba(220, 38, 38, 0.3); padding: 8px 16px; border-radius: 30px; font-size: 14px; color: var(--primary); margin-bottom: 24px; }
+        .hero h1 { font-size: 64px; font-weight: 800; margin-bottom: 24px; line-height: 1.1; }
+        .hero p { font-size: 20px; color: var(--text-muted); margin-bottom: 40px; max-width: 600px; }
+        .hero-btns { display: flex; gap: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4); }
+        .btn-outline { background: transparent; color: white; border: 2px solid var(--text-muted); }
+        .btn-outline:hover { border-color: white; }
+        
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; font-weight: 700; margin-bottom: 16px; }
+        .section-header p { color: var(--text-muted); font-size: 18px; }
+        
+        .stats-bar { border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; padding: 40px 0; }
+        .stat-item h3 { font-size: 48px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+        .stat-item p { color: var(--text-muted); }
+        
+        .classes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .class-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 32px; text-align: center; transition: all 0.3s; position: relative; overflow: hidden; }
+        .class-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--primary); transform: scaleX(0); transition: transform 0.3s; }
+        .class-card:hover::before { transform: scaleX(1); }
+        .class-card:hover { background: rgba(220, 38, 38, 0.1); border-color: var(--primary); transform: translateY(-4px); }
+        .class-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+        .class-icon i { font-size: 32px; color: white; }
+        .class-card h3 { font-size: 24px; margin-bottom: 12px; }
+        .class-card p { color: var(--text-muted); margin-bottom: 16px; }
+        .class-time { display: inline-flex; align-items: center; gap: 8px; background: rgba(220, 38, 38, 0.2); color: var(--primary); padding: 8px 16px; border-radius: 20px; font-size: 14px; font-weight: 600; }
+        
+        .trainers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .trainer-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; transition: all 0.3s; }
+        .trainer-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        .trainer-image { height: 280px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); display: flex; align-items: center; justify-content: center; position: relative; }
+        .trainer-image i { font-size: 80px; color: rgba(255,255,255,0.2); }
+        .trainer-badge { position: absolute; bottom: 16px; left: 16px; background: var(--primary); color: white; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .trainer-info { padding: 24px; text-align: center; }
+        .trainer-info h3 { font-size: 22px; margin-bottom: 4px; }
+        .trainer-info .specialty { color: var(--primary); font-weight: 500; margin-bottom: 12px; }
+        .trainer-info p { color: var(--text-muted); font-size: 14px; }
+        
+        .membership { background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(0,0,0,0) 100%); border: 1px solid rgba(220, 38, 38, 0.2); border-radius: 24px; padding: 60px; }
+        .membership-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .membership-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 40px; text-align: center; transition: all 0.3s; }
+        .membership-card:hover { border-color: var(--primary); }
+        .membership-card.featured { background: var(--primary); border-color: var(--primary); }
+        .membership-card h3 { font-size: 28px; margin-bottom: 8px; }
+        .membership-card .subtitle { margin-bottom: 24px; opacity: 0.8; }
+        .membership-price { font-size: 56px; font-weight: 800; margin-bottom: 8px; }
+        .membership-price span { font-size: 18px; font-weight: 400; opacity: 0.7; }
+        .membership-features { list-style: none; margin: 32px 0; text-align: left; }
+        .membership-features li { padding: 12px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .membership-features li i { color: var(--accent); }
+        
+        .testimonials { background: var(--secondary); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card { background: rgba(255,255,255,0.05); padding: 32px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); }
+        .stars { color: var(--accent); margin-bottom: 16px; }
+        .testimonial-text { font-style: italic; margin-bottom: 24px; opacity: 0.9; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar { width: 48px; height: 48px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        
+        .cta { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); text-align: center; padding: 100px 0; border-radius: 30px; margin: 40px; }
+        .cta h2 { font-size: 48px; margin-bottom: 16px; }
+        .cta p { font-size: 20px; opacity: 0.9; margin-bottom: 32px; }
+        
+        footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { font-size: 24px; font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-brand i { color: var(--primary); }
+        .footer p { color: var(--text-muted); margin-bottom: 20px; }
+        .footer h4 { margin-bottom: 20px; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .social-links { display: flex; gap: 12px; margin-top: 20px; }
+        .social-links a { width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: all 0.2s; }
+        .social-links a:hover { background: var(--primary); border-color: var(--primary); color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 14px; color: var(--text-muted); }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 40px; }
+            .hero-btns { flex-direction: column; }
+            .stats-grid, .classes-grid, .trainers-grid, .membership-grid, .testimonials-grid, .footer-grid { grid-template-columns: 1fr; }
+            .membership { padding: 40px 20px; }
+            .cta { margin: 20px; padding: 60px 20px; }
+            .cta h2 { font-size: 32px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-dumbbell"></i> IronForge Fitness</a>
+            <ul class="nav-links">
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#trainers">Trainers</a></li>
+                <li><a href="#membership">Membership</a></li>
+                <li><a href="#testimonials">Results</a></li>
+            </ul>
+            <a href="#membership" class="nav-cta">Join Now</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-fire"></i> #1 Gym in Downtown</div>
+                <h1>Forge Your Perfect Body</h1>
+                <p>World-class equipment, expert trainers, and a community that pushes you to be your best. Transform your life at IronForge Fitness.</p>
+                <div class="hero-btns">
+                    <a href="#membership" class="btn btn-primary"><i class="fas fa-id-card"></i> Get Membership</a>
+                    <a href="#classes" class="btn btn-outline"><i class="fas fa-play"></i> View Classes</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-bar">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>500+</h3>
+                    <p>Equipment Pieces</p>
+                </div>
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Weekly Classes</p>
+                </div>
+                <div class="stat-item">
+                    <h3>20</h3>
+                    <p>Expert Trainers</p>
+                </div>
+                <div class="stat-item">
+                    <h3>3,000+</h3>
+                    <p>Members</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="classes">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Classes</h2>
+                <p>High-energy workouts for every fitness level</p>
+            </div>
+            <div class="classes-grid">
+                <div class="class-card">
+                    <div class="class-icon"><i class="fas fa-fire"></i></div>
+                    <h3>HIIT Shred</h3>
+                    <p>High-intensity interval training to burn fat and build lean muscle.</p>
+                    <div class="class-time"><i class="fas fa-clock"></i> 45 min</div>
+                </div>
+                <div class="class-card">
+                    <div class="class-icon"><i class="fas fa-running"></i></div>
+                    <h3>Spin Cycle</h3>
+                    <p>Indoor cycling with motivating music and expert coaching.</p>
+                    <div class="class-time"><i class="fas fa-clock"></i> 50 min</div>
+                </div>
+                <div class="class-card">
+                    <div class="class-icon"><i class="fas fa-pump-medical"></i></div>
+                    <h3>Power Yoga</h3>
+                    <p>Build strength and flexibility with dynamic yoga flows.</p>
+                    <div class="class-time"><i class="fas fa-clock"></i> 60 min</div>
+                </div>
+                <div class="class-card">
+                    <div class="class-icon"><i class="fas fa-fist-raised"></i></div>
+                    <h3>Boxing Fitness</h3>
+                    <p>Learn boxing techniques while getting an incredible workout.</p>
+                    <div class="class-time"><i class="fas fa-clock"></i> 45 min</div>
+                </div>
+                <div class="class-card">
+                    <div class="class-icon"><i class="fas fa-users"></i></div>
+                    <h3>Group Training</h3>
+                    <p>Small group sessions with personalized attention.</p>
+                    <div class="class-time"><i class="fas fa-clock"></i> 60 min</div>
+                </div>
+                <div class="class-card">
+                    <div class="class-icon"><i class="fas fa-child"></i></div>
+                    <h3>Personal Training</h3>
+                    <p>One-on-one sessions tailored to your goals.</p>
+                    <div class="class-time"><i class="fas fa-clock"></i> 60 min</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="trainers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Trainers</h2>
+                <p>Expert coaches committed to your success</p>
+            </div>
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="fas fa-user"></i>
+                        <span class="trainer-badge">Head Coach</span>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Marcus Steele</h3>
+                        <p class="specialty">Strength & Conditioning</p>
+                        <p>Former pro athlete with 15+ years coaching experience.</p>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="fas fa-user"></i>
+                        <span class="trainer-badge">Yoga Lead</span>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Sarah Chen</h3>
+                        <p class="specialty">Yoga & Flexibility</p>
+                        <p>Certified 500-hour RYT with background in dance.</p>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="fas fa-user"></i>
+                        <span class="trainer-badge">Boxing Coach</span>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Mike Tyson Jr.</h3>
+                        <p class="specialty">Boxing & Cardio</p>
+                        <p>Professional boxing instructor and fitness competitor.</p>
+                    </div>
+                </div>
+                <div class="trainer-card">
+                    <div class="trainer-image">
+                        <i class="fas fa-user"></i>
+                        <span class="trainer-badge">Nutritionist</span>
+                    </div>
+                    <div class="trainer-info">
+                        <h3>Dr. Lisa Park</h3>
+                        <p class="specialty">Nutrition & Weight Loss</p>
+                        <p>Sports nutritionist with PhD in Exercise Science.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="membership">
+        <div class="container">
+            <div class="membership">
+                <div class="section-header">
+                    <h2>Membership Plans</h2>
+                    <p>Flexible options to fit your lifestyle</p>
+                </div>
+                <div class="membership-grid">
+                    <div class="membership-card">
+                        <h3>Basic</h3>
+                        <p class="subtitle">Perfect for getting started</p>
+                        <div class="membership-price">$29 <span>/month</span></div>
+                        <ul class="membership-features">
+                            <li><i class="fas fa-check"></i> Gym access anytime</li>
+                            <li><i class="fas fa-check"></i> Locker room access</li>
+                            <li><i class="fas fa-check"></i> Free WiFi</li>
+                            <li><i class="fas fa-check"></i> 1 guest pass/month</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Sign Up</a>
+                    </div>
+                    <div class="membership-card featured">
+                        <h3>Pro</h3>
+                        <p class="subtitle">Most popular choice</p>
+                        <div class="membership-price">$59 <span>/month</span></div>
+                        <ul class="membership-features">
+                            <li><i class="fas fa-check"></i> Everything in Basic</li>
+                            <li><i class="fas fa-check"></i> Unlimited classes</li>
+                            <li><i class="fas fa-check"></i> Sauna access</li>
+                            <li><i class="fas fa-check"></i> 4 guest passes/month</li>
+                            <li><i class="fas fa-check"></i> Nutrition guide</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">Sign Up</a>
+                    </div>
+                    <div class="membership-card">
+                        <h3>Elite</h3>
+                        <p class="subtitle">For serious athletes</p>
+                        <div class="membership-price">$99 <span>/month</span></div>
+                        <ul class="membership-features">
+                            <li><i class="fas fa-check"></i> Everything in Pro</li>
+                            <li><i class="fas fa-check"></i> 2 personal training sessions</li>
+                            <li><i class="fas fa-check"></i> Priority class booking</li>
+                            <li><i class="fas fa-check"></i> Nutrition consultation</li>
+                            <li><i class="fas fa-check"></i> Exclusive events access</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>Success Stories</h2>
+                <p style="opacity: 0.8;">Real results from real members</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Lost 40 pounds in 6 months! The trainers here don't just yell at you - they actually care about your progress and customize workouts for your goals."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JD</div>
+                        <div><strong>James D.</strong><span>Down 40 lbs</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"The community here is incredible. Everyone pushes each other to be better. I've never been more motivated to work out in my life."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div><strong>Maria R.</strong><span>Muscle Gain</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Boxing classes here are no joke. Great workout and I learned real skills. The trainers are actual professionals who know their stuff."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">TK</div>
+                        <div><strong>Tom K.</strong><span>Boxing Program</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Transform Your Body?</h2>
+            <p>Start your fitness journey today with a free day pass</p>
+            <a href="#" class="btn btn-primary" style="background: white; color: var(--primary);"><i class="fas fa-walking"></i> Get Free Day Pass</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fas fa-dumbbell"></i> IronForge Fitness</div>
+                    <p>Forge your perfect body with world-class equipment, expert trainers, and a supportive community.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4>Classes</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">HIIT Shred</a></li>
+                        <li><a href="#">Spin Cycle</a></li>
+                        <li><a href="#">Power Yoga</a></li>
+                        <li><a href="#">Boxing Fitness</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Membership</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Basic Plan</a></li>
+                        <li><a href="#">Pro Plan</a></li>
+                        <li><a href="#">Elite Plan</a></li>
+                        <li><a href="#">Family Plans</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Visit Us</h4>
+                    <ul class="footer-links">
+                        <li>500 Fitness Way</li>
+                        <li>Downtown, NY 10001</li>
+                        <li>(555) 987-6543</li>
+                        <li>info@ironforgefit.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 IronForge Fitness. All rights reserved.</p>
+                <p>One Trust IT Web Design</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

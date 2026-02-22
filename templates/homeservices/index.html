@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HandyPro Services - Trusted Home Solutions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #ca8a04;
+            --primary-dark: #a16207;
+            --secondary: #1e293b;
+            --accent: #22c55e;
+            --bg: #fefce8;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; background: white; padding: 20px 0; z-index: 1000; border-bottom: 1px solid #fef08a; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; color: var(--primary-dark); }
+        .logo i { font-size: 28px; }
+        .nav-links { display: flex; gap: 32px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--primary); }
+        .nav-cta { background: var(--primary); color: white; padding: 12px 28px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.2s; }
+        .nav-cta:hover { background: var(--primary-dark); }
+        
+        .hero { min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, white 0%, var(--bg) 100%); padding-top: 80px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .hero-content h1 { font-size: 56px; font-weight: 700; margin-bottom: 24px; color: var(--secondary); line-height: 1.1; }
+        .hero-content p { font-size: 20px; color: var(--text-light); margin-bottom: 32px; }
+        .hero-btns { display: flex; gap: 16px; }
+        .btn { display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); }
+        .btn-outline { background: transparent; color: var(--secondary); border: 2px solid var(--secondary); }
+        .btn-outline:hover { background: var(--secondary); color: white; }
+        .hero-image { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 24px; height: 500px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .hero-image i { font-size: 150px; color: rgba(255,255,255,0.3); }
+        .trust-badges { display: flex; gap: 24px; margin-top: 40px; }
+        .trust-badge { display: flex; align-items: center; gap: 12px; }
+        .trust-badge i { font-size: 24px; color: var(--accent); }
+        .trust-badge span { font-weight: 600; font-size: 14px; }
+        
+        .section { padding: 100px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 42px; font-weight: 700; margin-bottom: 16px; color: var(--secondary); }
+        .section-header p { color: var(--text-light); font-size: 18px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .service-card { background: white; padding: 32px; border-radius: 16px; text-align: center; transition: all 0.3s; border: 1px solid #fef08a; }
+        .service-card:hover { box-shadow: 0 20px 40px rgba(202, 138, 4, 0.15); transform: translateY(-4px); border-color: var(--primary); }
+        .service-icon { width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+        .service-icon i { font-size: 32px; color: white; }
+        .service-card h3 { font-size: 22px; margin-bottom: 12px; color: var(--secondary); }
+        .service-card p { color: var(--text-light); margin-bottom: 20px; }
+        .service-link { color: var(--primary); font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+        .service-link:hover { gap: 12px; }
+        
+        .features-section { background: white; }
+        .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        .feature-item { display: flex; gap: 24px; padding: 24px; background: var(--bg); border-radius: 16px; transition: all 0.3s; }
+        .feature-item:hover { background: #fef9c3; }
+        .feature-icon { width: 64px; height: 64px; background: var(--primary); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .feature-icon i { font-size: 28px; color: white; }
+        .feature-item h3 { font-size: 20px; margin-bottom: 8px; color: var(--secondary); }
+        .feature-item p { color: var(--text-light); font-size: 15px; }
+        
+        .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+        .step-card { text-align: center; padding: 32px 24px; background: white; border-radius: 16px; border: 1px solid #fef08a; position: relative; }
+        .step-card::after { content: ''; position: absolute; top: 50px; right: -20px; width: 40px; height: 2px; background: var(--primary); display: none; }
+        .step-card:not(:last-child)::after { display: block; }
+        .step-number { width: 48px; height: 48px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 700; margin: 0 auto 20px; }
+        .step-card h3 { font-size: 20px; margin-bottom: 12px; color: var(--secondary); }
+        .step-card p { color: var(--text-light); font-size: 14px; }
+        
+        .pricing-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .pricing-card { background: white; border-radius: 16px; padding: 40px; text-align: center; border: 2px solid #fef08a; transition: all 0.3s; }
+        .pricing-card:hover { border-color: var(--primary); box-shadow: 0 12px 24px rgba(202, 138, 4, 0.1); }
+        .pricing-card.featured { border-color: var(--primary); background: linear-gradient(to bottom, #fef9c3 0%, white 100%); }
+        .pricing-card h3 { font-size: 28px; margin-bottom: 8px; color: var(--secondary); }
+        .pricing-card .subtitle { color: var(--text-light); margin-bottom: 24px; }
+        .pricing-amount { font-size: 48px; font-weight: 700; color: var(--primary); margin-bottom: 8px; }
+        .pricing-amount span { font-size: 16px; font-weight: 400; color: var(--text-light); }
+        .pricing-features { list-style: none; margin: 32px 0; text-align: left; }
+        .pricing-features li { padding: 12px 0; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #fef08a; }
+        .pricing-features li i { color: var(--accent); }
+        
+        .testimonials { background: linear-gradient(135deg, var(--secondary) 0%, #0f172a 100%); color: white; }
+        .testimonials h2 { color: white; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .testimonial-card { background: rgba(255,255,255,0.1); padding: 32px; border-radius: 16px; }
+        .stars { color: var(--accent); margin-bottom: 16px; }
+        .testimonial-text { font-style: italic; margin-bottom: 24px; opacity: 0.9; line-height: 1.8; }
+        .testimonial-author { display: flex; align-items: center; gap: 12px; }
+        .testimonial-avatar { width: 48px; height: 48px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+        
+        .cta { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: white; text-align: center; padding: 80px 0; }
+        .cta h2 { font-size: 42px; margin-bottom: 16px; color: white; }
+        .cta p { opacity: 0.9; margin-bottom: 32px; font-size: 18px; }
+        
+        footer { background: var(--secondary); color: white; padding: 60px 0 30px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .footer-brand { font-size: 24px; font-weight: 700; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+        .footer-brand i { color: var(--primary); }
+        .footer p { opacity: 0.7; margin-bottom: 20px; }
+        .footer h4 { margin-bottom: 20px; color: white; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .footer-bottom { padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-size: 14px; opacity: 0.5; }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-grid { grid-template-columns: 1fr; }
+            .hero-content h1 { font-size: 36px; }
+            .hero-btns { flex-direction: column; }
+            .trust-badges { flex-direction: column; gap: 12px; }
+            .hero-image { height: 300px; }
+            .services-grid, .features-grid, .process-steps, .pricing-cards, .testimonials-grid, .footer-grid { grid-template-columns: 1fr; }
+            .step-card::after { display: none !important; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo"><i class="fas fa-tools"></i> HandyPro Services</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+            </ul>
+            <a href="#services" class="nav-cta"><i class="fas fa-phone"></i> Get Quote</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <h1>Your Home, Our Expertise</h1>
+                    <p>Professional home services you can trust. From repairs to renovations, our skilled technicians deliver quality results every time.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn btn-primary"><i class="fas fa-calendar"></i> Book Service</a>
+                        <a href="#how-it-works" class="btn btn-outline"><i class="fas fa-info-circle"></i> How It Works</a>
+                    </div>
+                    <div class="trust-badges">
+                        <div class="trust-badge"><i class="fas fa-check-circle"></i><span>Licensed & Insured</span></div>
+                        <div class="trust-badge"><i class="fas fa-clock"></i><span>Same-Day Service</span></div>
+                        <div class="trust-badge"><i class="fas fa-shield-alt"></i><span>100% Satisfaction</span></div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-tools"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Comprehensive solutions for all your home needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wrench"></i></div>
+                    <h3>Plumbing Repairs</h3>
+                    <p>Leaky faucets, pipe repairs, installations, and emergency plumbing services.</p>
+                    <a href="#contact" class="service-link">Get Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Electrical Work</h3>
+                    <p>Wiring, outlets, lighting installations, and electrical repairs.</p>
+                    <a href="#contact" class="service-link">Get Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-hammer"></i></div>
+                    <h3>General Repairs</h3>
+                    <p>Furniture assembly, wall repairs, door adjustments, and more.</p>
+                    <a href="#contact" class="service-link">Get Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                    <h3>Painting</h3>
+                    <p>Interior and exterior painting, drywall repair, and color consultation.</p>
+                    <a href="#contact" class="service-link">Get Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>HVAC Maintenance</h3>
+                    <p>AC repair, heating maintenance, and indoor air quality solutions.</p>
+                    <a href="#contact" class="service-link">Get Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-tree"></i></div>
+                    <h3>Landscaping</h3>
+                    <p>Lawn care, garden maintenance, and outdoor improvements.</p>
+                    <a href="#contact" class="service-link">Get Service <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section features-section" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose HandyPro?</h2>
+                <p>The home service company you can count on</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                    <div>
+                        <h3>Certified Technicians</h3>
+                        <p>All our professionals are licensed, background-checked, and highly trained.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <div>
+                        <h3>Flexible Scheduling</h3>
+                        <p>Book appointments that fit your schedule, including evenings and weekends.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div>
+                        <h3>Upfront Pricing</h3>
+                        <p>No hidden fees. Get a clear quote before work begins.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h3>Satisfaction Guarantee</h3>
+                        <p>Not happy with the work? We'll make it right, guaranteed.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Simple, hassle-free service in 4 easy steps</p>
+            </div>
+            <div class="process-steps">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Book Online</h3>
+                    <p>Schedule your service in minutes using our easy booking system.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Get a Quote</h3>
+                    <p>Receive upfront pricing before any work begins.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Service Day</h3>
+                    <p>Our certified technician arrives on time and gets the job done.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Payment & Review</h3>
+                    <p>Secure payment and leave a review to help others.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Service Plans</h2>
+                <p>Options for every budget and need</p>
+            </div>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Pay-As-You-Go</h3>
+                    <p class="subtitle">For one-time projects</p>
+                    <div class="pricing-amount">From $89 <span>/visit</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> No subscription required</li>
+                        <li><i class="fas fa-check"></i> Free estimates</li>
+                        <li><i class="fas fa-check"></i> Licensed technicians</li>
+                        <li><i class="fas fa-check"></i> 30-day warranty</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Book Service</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Home Protection Plan</h3>
+                    <p class="subtitle">Best for homeowners</p>
+                    <div class="pricing-amount">$19 <span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 2 free service calls/year</li>
+                        <li><i class="fas fa-check"></i> 20% discount on repairs</li>
+                        <li><i class="fas fa-check"></i> Priority scheduling</li>
+                        <li><i class="fas fa-check"></i> Annual inspection included</li>
+                        <li><i class="fas fa-check"></i> 90-day warranty</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">Enroll Now</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Premium Package</h3>
+                    <p class="subtitle">Complete peace of mind</p>
+                    <div class="pricing-amount">$49 <span>/month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check"></i> 4 free service calls/year</li>
+                        <li><i class="fas fa-check"></i> 30% discount on repairs</li>
+                        <li><i class="fas fa-check"></i> VIP priority scheduling</li>
+                        <li><i class="fas fa-check"></i> Quarterly inspections</li>
+                        <li><i class="fas fa-check"></i> 1-year warranty</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; justify-content: center;">Enroll Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2>What Our Customers Say</h2>
+                <p style="opacity: 0.8;">Real reviews from real homeowners</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"Fantastic service! The technician was professional, on time, and fixed my plumbing issue quickly. Will definitely use again."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">SM</div>
+                        <div><strong>Sarah M.</strong><span>Plumbing Repair</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"The home protection plan has saved me hundreds. Quick response times and quality work every time. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JT</div>
+                        <div><strong>James T.</strong><span>Home Plan Member</span></div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p class="testimonial-text">"They painted our entire house and did an amazing job. Fair pricing and finished on time. Couldn't be happier!"</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">LK</div>
+                        <div><strong>Lisa K.</strong><span>Interior Painting</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Book your service today and experience the HandyPro difference</p>
+            <a href="tel:5551234567" class="btn btn-primary" style="background: white; color: var(--primary); margin-right: 16px;"><i class="fas fa-phone"></i> Call (555) 123-4567</a>
+            <a href="#" class="btn btn-outline" style="border-color: white; color: white;"><i class="fas fa-calendar"></i> Book Online</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand"><i class="fas fa-tools"></i> HandyPro Services</div>
+                    <p>Your trusted partner for all home repairs and maintenance. Quality service, every time.</p>
+                </div>
+                <div>
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Plumbing</a></li>
+                        <li><a href="#">Electrical</a></li>
+                        <li><a href="#">Painting</a></li>
+                        <li><a href="#">General Repairs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Service Areas</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li>123 Service Lane</li>
+                        <li>Hometown, USA 12345</li>
+                        <li>(555) 123-4567</li>
+                        <li>support@handypro.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 HandyPro Services. All rights reserved. | Licensed & Insured</p>
+                <p>One Trust IT Web Design</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

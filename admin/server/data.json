@@ -1,0 +1,240 @@
+{
+  "clients": [
+    {
+      "id": "c1",
+      "name": "Anthony Rodriguez",
+      "company": "Tony & A Enterprises LLC",
+      "email": "contact@tonyandaenterprisellc.net",
+      "phone": "(908) 251-9749",
+      "address": "380 Park Avenue, Orange NJ 07050",
+      "created_at": "2026-01-17T21:09:07.075Z"
+    },
+    {
+      "id": "c2",
+      "name": "Blue Horizon Team",
+      "company": "Blue Horizon Landscapes LLC",
+      "email": "info@bluehorizonlandscapes.com",
+      "phone": "(914) 755-8141",
+      "created_at": "2026-01-17T21:09:07.076Z"
+    }
+  ],
+  "sites": [
+    {
+      "id": "s1",
+      "client_id": "c1",
+      "name": "Tony & A Enterprises",
+      "template": "restaurant",
+      "tier": "professional",
+      "domain": "tonyandaenterprisellc.net",
+      "url": "https://tonyandaenterprisellc.net",
+      "status": "live",
+      "color": "#c2410c",
+      "created_at": "2026-01-17T21:09:07.076Z"
+    },
+    {
+      "id": "s2",
+      "client_id": "c2",
+      "name": "Blue Horizon Landscapes",
+      "template": "tech",
+      "tier": "starter",
+      "domain": "bluehorizonlandscapes.com",
+      "url": "https://bluehorizonlandscapes.com",
+      "status": "live",
+      "color": "#6366f1",
+      "created_at": "2026-01-17T21:09:07.076Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": "l1",
+      "name": "Sarah Williams",
+      "company": "Williams Consulting",
+      "email": "sarah@williams.com",
+      "source": "Website",
+      "interest": "Restaurant",
+      "status": "new",
+      "created_at": "2026-01-17T21:09:07.076Z"
+    }
+  ],
+  "activity": [
+    {
+      "id": "a1",
+      "text": "Site updated for Tony & A Enterprises",
+      "time": "2h ago",
+      "icon": "globe",
+      "color": "green",
+      "created_at": "2026-01-17T21:09:07.076Z"
+    }
+  ],
+  "templates": [
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "slug": "restaurant",
+      "category": "Food & Beverage",
+      "description": "Elegant restaurant website",
+      "icon": "utensils",
+      "color": "#c2410c",
+      "features": "[\"Menu\",\"Reservations\",\"Gallery\"]"
+    },
+    {
+      "id": "legal",
+      "name": "Legal",
+      "slug": "legal",
+      "category": "Professional",
+      "description": "Professional law firm website",
+      "icon": "gavel",
+      "color": "#1e3a5f",
+      "features": "[\"Attorneys\",\"Practice Areas\"]"
+    },
+    {
+      "id": "wellness",
+      "name": "Wellness",
+      "slug": "wellness",
+      "category": "Healthcare",
+      "description": "Spa and wellness website",
+      "icon": "spa",
+      "color": "#059669",
+      "features": "[\"Booking\",\"Treatments\"]"
+    },
+    {
+      "id": "tech",
+      "name": "Tech Startup",
+      "slug": "tech",
+      "category": "Technology",
+      "description": "Modern SaaS website",
+      "icon": "rocket",
+      "color": "#6366f1",
+      "features": "[\"Product\",\"Pricing\"]"
+    },
+    {
+      "id": "realestate",
+      "name": "Real Estate",
+      "slug": "realestate",
+      "category": "Property",
+      "description": "Real estate agency website",
+      "icon": "home",
+      "color": "#0369a1",
+      "features": "[\"Listings\",\"Agents\"]"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness",
+      "slug": "fitness",
+      "category": "Health",
+      "description": "Gym and fitness website",
+      "icon": "dumbbell",
+      "color": "#dc2626",
+      "features": "[\"Classes\",\"Membership\"]"
+    },
+    {
+      "id": "homeservices",
+      "name": "Home Services",
+      "slug": "homeservices",
+      "category": "Service Business",
+      "description": "Home services website",
+      "icon": "wrench",
+      "color": "#ca8a04",
+      "features": "[\"Booking\",\"Quotes\"]"
+    },
+    {
+      "id": "medical",
+      "name": "Medical",
+      "slug": "medical",
+      "category": "Healthcare",
+      "description": "Medical practice website",
+      "icon": "heart-pulse",
+      "color": "#0891b2",
+      "features": "[\"Appointments\",\"Patient Portal\"]"
+    },
+    {
+      "id": "junk-removal",
+      "name": "Junk Removal",
+      "slug": "junk-removal",
+      "category": "Service Business",
+      "description": "Junk removal website",
+      "icon": "trash",
+      "color": "#16a34a",
+      "features": "[\"Residential\",\"Commercial\"]"
+    },
+    {
+      "id": "automotive",
+      "name": "Automotive",
+      "slug": "automotive",
+      "category": "Automotive",
+      "description": "Car dealership and service website",
+      "icon": "car",
+      "color": "#dc2626",
+      "features": "[\"Inventory\",\"Service\",\"Financing\"]"
+    },
+    {
+      "id": "coffee",
+      "name": "Coffee Shop",
+      "slug": "coffee",
+      "category": "Food & Beverage",
+      "description": "Coffee shop with menu and location finder",
+      "icon": "coffee",
+      "color": "#92400e",
+      "features": "[\"Menu\",\"Locations\",\"Events\"]"
+    },
+    {
+      "id": "dance",
+      "name": "Dance Studio",
+      "slug": "dance",
+      "category": "Education",
+      "description": "Dance studio with class schedules and registration",
+      "icon": "music",
+      "color": "#be185d",
+      "features": "[\"Classes\",\"Registration\",\"Gallery\"]"
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "slug": "photography",
+      "category": "Creative",
+      "description": "Photography portfolio and booking website",
+      "icon": "camera",
+      "color": "#7c3aed",
+      "features": "[\"Portfolio\",\"Booking\",\"Gallery\"]"
+    },
+    {
+      "id": "salon",
+      "name": "Beauty Salon",
+      "slug": "salon",
+      "category": "Beauty",
+      "description": "Salon website with services and appointment booking",
+      "icon": "spa",
+      "color": "#db2777",
+      "features": "[\"Services\",\"Booking\",\"Gallery\"]"
+    },
+    {
+      "id": "tech",
+      "name": "Tech Company",
+      "slug": "tech",
+      "category": "Technology",
+      "description": "Technology company website with services and team",
+      "icon": "laptop-code",
+      "color": "#0891b2",
+      "features": "[\"Services\",\"Team\",\"Portfolio\"]"
+    },
+    {
+      "id": "veterinary",
+      "name": "Veterinary",
+      "slug": "veterinary",
+      "category": "Healthcare",
+      "description": "Veterinary clinic with services and emergency care",
+      "icon": "heart",
+      "color": "#059669",
+      "features": "[\"Services\",\"Emergency\",\"Team\"]"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "email": "admin@onetrustit.com",
+      "name": "Admin User",
+      "role": "admin",
+      "created_at": "2026-01-17T21:09:07.076Z"
+    }
+  ]
+}
